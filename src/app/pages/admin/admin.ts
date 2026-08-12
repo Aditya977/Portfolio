@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, signal, OnInit } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { StudyNotesService, Article, Category, Subcategory, PortfolioMetric, ExperienceItem, ProjectItem, SkillCategory, SkillItem, PortfolioData } from '../../services/study-notes.service';
@@ -1728,6 +1728,7 @@ export class AdminComponent implements OnInit {
   public studyService = inject(StudyNotesService);
   private fb = inject(FormBuilder);
   private sanitizer = inject(DomSanitizer);
+  private cdr = inject(ChangeDetectorRef);
 
   public activeTab = signal<'profile' | 'articles' | 'taxonomy' | 'experience' | 'projects' | 'skills' | 'analytics' | 'messages' | 'subscribers'>('profile');
   public analytics = signal<{ totalViews?: number; totalHelpful?: number } | null>(null);
@@ -2139,6 +2140,7 @@ export class AdminComponent implements OnInit {
         const result = e.target?.result as string;
         if (result) {
           this.profileForm.patchValue({ avatarUrl: result });
+          this.cdr.markForCheck();
         }
       };
       reader.readAsDataURL(file);
@@ -2154,6 +2156,7 @@ export class AdminComponent implements OnInit {
         const result = e.target?.result as string;
         if (result) {
           this.profileForm.patchValue({ resumeUrl: result });
+          this.cdr.markForCheck();
         }
       };
       reader.readAsDataURL(file);
