@@ -29,7 +29,7 @@ import {
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+const angularApp = new AngularNodeAppEngine({ allowedHosts: ['*'] });
 
 // Middleware
 app.use(express.json({ limit: '10mb' }));
