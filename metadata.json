@@ -1,0 +1,6 @@
+{
+  "name": "Aditya Mahajan Portfolio & Knowledge Base",
+  "description": "A modern personal portfolio and technical articles showcase featuring distributed systems deep-dives, projects, skills matrix, interactive search, and AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

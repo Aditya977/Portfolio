@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "articles": {
+      "title": "Articles",
+      "description": "Technical study notes and articles",
+      "fields": {
+        "title": { "type": "string", "description": "Article title", "required": true },
+        "slug": { "type": "string", "description": "URL slug", "required": true },
+        "categoryId": { "type": "string", "description": "Parent category ID", "required": true },
+        "subcategoryId": { "type": "string", "description": "Subcategory ID", "required": true },
+        "content": { "type": "string", "description": "Article markdown or HTML content", "required": true },
+        "summary": { "type": "string", "description": "Article short summary", "required": false },
+        "readTime": { "type": "string", "description": "Estimated reading time", "required": false },
+        "createdAt": { "type": "string", "description": "Creation timestamp", "required": true },
+        "likesCount": { "type": "number", "description": "Number of likes", "required": false },
+        "viewsCount": { "type": "number", "description": "Number of views", "required": false }
+      }
+    },
+    "portfolio": {
+      "title": "Portfolio Data",
+      "description": "Portfolio data including profile, metrics, experiences, projects, skills",
+      "fields": {
+        "profile": { "type": "object", "description": "Profile information", "required": false },
+        "metrics": { "type": "array", "description": "Portfolio metrics", "required": false },
+        "experiences": { "type": "array", "description": "Work experience entries", "required": false },
+        "projects": { "type": "array", "description": "Project items", "required": false },
+        "skillCategories": { "type": "array", "description": "Skill categories and skills matrix", "required": false }
+      }
+    },
+    "contact_messages": {
+      "title": "Contact Messages",
+      "description": "Messages sent through the contact form",
+      "fields": {
+        "name": { "type": "string", "description": "Sender name", "required": true },
+        "email": { "type": "string", "description": "Sender email", "required": true },
+        "message": { "type": "string", "description": "Message body", "required": true },
+        "createdAt": { "type": "string", "description": "Received timestamp", "required": true }
+      }
+    },
+    "subscribers": {
+      "title": "Newsletter Subscribers",
+      "description": "Email newsletter subscribers list",
+      "fields": {
+        "email": { "type": "string", "description": "Subscriber email", "required": true },
+        "subscribedAt": { "type": "string", "description": "Subscription timestamp", "required": true }
+      }
+    }
+  }
+}
